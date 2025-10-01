@@ -174,6 +174,7 @@ Created account xxx:
  address: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
  secret: xxxxxxxxxx
  mnemonic: xxxxxx xxxxx xxxx xxxxx xxxxx xxxx xxxxx xxxxx
+```
 
 ### 3. Get Test Tokens from the Faucet
 You will need some token to deploy on Spheron. Visit the [Spheron Faucet](https://faucet.spheron.network/) to obtain test tokens for deployment. After receiving the tokens, you can check your wallet balance with:
@@ -196,7 +197,7 @@ Deposit USDT to your escrow wallet for deployment:
 sphnctl payment deposit --amount 20 --token USDT
 ```
 Now check your balance, if it's unlocked and sufficient:
-```bash
+
 sphnctl wallet balance --token USDT
 
 ### 5. Create your Deployment
@@ -222,21 +223,14 @@ Deployment created using wallet xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 Sending the manifest for deployment…
 Deployment manifest sent, waiting for acknowledgment.
 Deployment is finished.
+```
 
 ### 6. Access Your Deployment
 To get details about your deployment, including the URL, ports, and status, run:
-```bash
+```
 sphnctl deployment get --lid <lease-id>
 ```
 Replace the `<lease-id>` with your actual Lease ID, you obtained after deployment.
-
-
-
-
-
-
-
-
 
 ---
 
