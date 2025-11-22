@@ -1,15 +1,14 @@
 import time
 import streamlit as st
 import re
-import streamlit as st
-from langchain.document_loaders import TextLoader
-from langchain.text_splitter import RecursiveCharacterTextSplitter
+from langchain_community.document_loaders import TextLoader
+from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_google_genai import GoogleGenerativeAIEmbeddings
 from langchain_chroma import Chroma
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain.chains import create_retrieval_chain
 from langchain.chains.combine_documents import create_stuff_documents_chain
-from langchain.prompts import ChatPromptTemplate
+from langchain_core.prompts import ChatPromptTemplate
 from dotenv import load_dotenv
 import os
 from chromadb import PersistentClient
@@ -63,11 +62,11 @@ def get_prompt_with_history(history, user_input):
 
 def create_rag_chain(retriever, llm, system_prompt, query):
     """Create a Retrieval-Augmented Generation (RAG) chain using the retriever and LLM."""
-    query = ChatPromptTemplate.from_messages([
+    prompt = ChatPromptTemplate.from_messages([
         ("system", system_prompt),
         ("human", get_prompt_with_history(st.session_state.chat_history, query))
     ])
-    question_answer_chain = create_stuff_documents_chain(llm, query)
+    question_answer_chain = create_stuff_documents_chain(llm, prompt)
     return create_retrieval_chain(retriever, question_answer_chain)
 
 def handle_query(query, retriever, llm, system_prompt):

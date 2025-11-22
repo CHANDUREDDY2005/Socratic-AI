@@ -6,7 +6,7 @@ import tempfile
 from gtts import gTTS
 from io import BytesIO
 from langchain_google_genai import ChatGoogleGenerativeAI
-from langchain.schema import SystemMessage, HumanMessage, AIMessage
+from langchain_core.messages import SystemMessage, HumanMessage, AIMessage
 from dotenv import load_dotenv
 from Interview_Files.Screen import Mock_Interview_screen
 
@@ -56,7 +56,7 @@ def build_messages(history, user_input, system_prompt):
 
 def handle_query(query, llm, system_prompt):
     messages = build_messages(st.session_state.chat_history, query, system_prompt)
-    response_message = llm(messages)
+    response_message = llm.invoke(messages)
     
     if isinstance(response_message, AIMessage):
         response = response_message.content.strip()
