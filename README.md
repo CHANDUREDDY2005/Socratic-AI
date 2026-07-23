@@ -331,8 +331,8 @@ Services running:
 
 ## 📫 **Contact**  
 For inquiries, please reach out to:  
-- **Name**: Anandha Vihari  
-- **Email**: viharianandha@gmail.com
+- **Name**: Appidi Chandrashekar Reddy  
+- **Email**: chandrashekarreddyappidi@gmail.com
 
 ## Demo
 
